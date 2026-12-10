@@ -1,56 +1,50 @@
 <x-layouts.app title="Student List">
-
-    <div class="card">
-        <h1>Student Management System</h1>
-        <h2>Student List</h2>
-
-        <a href="{{ route('students.create') }}" class="btn">
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Students</h1>
+            <p class="mt-1 text-sm text-gray-600">Manage student profiles and contact information.</p>
+        </div>
+        <a href="{{ route('students.create') }}" class="inline-flex w-full justify-center rounded-md bg-blue-600 px-4 py-2.5 font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto">
             Add New Student
         </a>
     </div>
 
-    <div class="card">
-
-        <!-- Search -->
+    <section class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+        <label for="student-search" class="mb-1.5 block text-sm font-medium text-gray-700">Search students</label>
         <input
             type="text"
             id="student-search"
             placeholder="Search students by name..."
+            aria-label="Search students"
+            class="mb-5 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:max-w-sm"
         >
 
-        <br><br>
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[800px] text-left text-sm">
+                <thead class="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-600">
+                    <tr>
+                        <th class="whitespace-nowrap border-b border-gray-200 px-4 py-3">ID</th>
+                        <th class="whitespace-nowrap border-b border-gray-200 px-4 py-3">Name</th>
+                        <th class="whitespace-nowrap border-b border-gray-200 px-4 py-3">Email</th>
+                        <th class="whitespace-nowrap border-b border-gray-200 px-4 py-3">Phone</th>
+                        <th class="whitespace-nowrap border-b border-gray-200 px-4 py-3">Address</th>
+                        <th class="whitespace-nowrap border-b border-gray-200 px-4 py-3">Date of Birth</th>
+                        <th class="whitespace-nowrap border-b border-gray-200 px-4 py-3">Actions</th>
+                    </tr>
+                </thead>
 
-        <!-- Student Table -->
-        <table width="100%" cellpadding="10">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Address</th>
-                    <th>Date of Birth</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-
-            <tbody id="student-table-body">
-                <!-- Student data will load here using JavaScript -->
-            </tbody>
-        </table>
-
-        <br>
-
-        <!-- Pagination -->
-        <div>
-            <button type="button" id="student-previous">Previous</button>
-
-            <span id="student-page">Page 1 of 1</span>
-
-            <button type="button" id="student-next">Next</button>
+                <tbody id="student-table-body" class="divide-y divide-gray-100">
+                    <!-- Student data will load here using JavaScript -->
+                </tbody>
+            </table>
         </div>
 
-    </div>
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
+            <button type="button" id="student-previous" class="cursor-pointer rounded-md border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50">Previous</button>
+            <span id="student-page" class="text-sm text-gray-600">Page 1 of 1</span>
+            <button type="button" id="student-next" class="cursor-pointer rounded-md border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50">Next</button>
+        </div>
+    </section>
 
     <script>
         const searchInput = document.querySelector('#student-search');
@@ -111,7 +105,7 @@
 
                 studentTableBody.innerHTML = `
                     <tr>
-                        <td colspan="7">
+                        <td colspan="7" class="px-4 py-8 text-center text-red-600">
                             Unable to load students. Please try again.
                         </td>
                     </tr>
@@ -125,7 +119,7 @@
             if (data.students.length === 0) {
                 studentTableBody.innerHTML = `
                     <tr>
-                        <td colspan="7">No students found.</td>
+                        <td colspan="7" class="px-4 py-8 text-center text-gray-500">No students found.</td>
                     </tr>
                 `;
                 return;
@@ -136,17 +130,18 @@
             )?.getAttribute('content');
 
             studentTableBody.innerHTML = data.students.map(student => `
-                <tr>
-                    <td>${student.id}</td>
-                    <td>${student.name}</td>
-                    <td>${student.email}</td>
-                    <td>${student.phone}</td>
-                    <td>${student.address ?? ''}</td>
-                    <td>${student.date_of_birth ? student.date_of_birth.substring(0, 10) : ''}</td>
+                <tr class="hover:bg-gray-50">
+                    <td class="whitespace-nowrap px-4 py-3 text-gray-600">${student.id}</td>
+                    <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">${student.name}</td>
+                    <td class="whitespace-nowrap px-4 py-3 text-gray-600">${student.email}</td>
+                    <td class="whitespace-nowrap px-4 py-3 text-gray-600">${student.phone}</td>
+                    <td class="whitespace-nowrap px-4 py-3 text-gray-600">${student.address ?? ''}</td>
+                    <td class="whitespace-nowrap px-4 py-3 text-gray-600">${student.date_of_birth ? student.date_of_birth.substring(0, 10) : ''}</td>
 
-                    <td>
-                        <a href="/students/${student.id}">View</a> |
-                        <a href="/students/${student.id}/edit">Edit</a>
+                    <td class="whitespace-nowrap px-4 py-3">
+                        <div class="flex items-center gap-3">
+                        <a href="/students/${student.id}" class="font-medium text-blue-700 hover:text-blue-900 hover:underline">View</a>
+                        <a href="/students/${student.id}/edit" class="font-medium text-blue-700 hover:text-blue-900 hover:underline">Edit</a>
 
                         <form
                             action="/students/${student.id}"
@@ -157,8 +152,9 @@
                             <input type="hidden" name="_token" value="${csrfToken ?? ''}">
                             <input type="hidden" name="_method" value="DELETE">
 
-                            <button type="submit" class="btn">Delete</button>
+                            <button type="submit" class="cursor-pointer rounded-md bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700">Delete</button>
                         </form>
+                        </div>
                     </td>
                 </tr>
             `).join('');

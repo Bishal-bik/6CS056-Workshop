@@ -1,12 +1,12 @@
 @if (session('success'))
-    <div class="alert alert-success">
+    <div class="mb-6 rounded-md border border-green-200 bg-green-50 px-4 py-3 text-green-800" role="status">
         {{ session('success') }}
     </div>
 @endif
 
 @if ($errors->any())
-    <div class="alert alert-error">
-        <ul>
+    <div class="mb-6 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-700" role="alert">
+        <ul class="list-inside list-disc space-y-1">
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>
             @endforeach
